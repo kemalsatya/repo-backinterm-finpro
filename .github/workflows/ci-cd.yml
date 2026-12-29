@@ -102,9 +102,19 @@ jobs:
 
             - name: Trigger Dokploy deployment
               if: github.event_name == 'push'
+              env:
+                  TS_HOST: ${{ secrets.TS_HOST }}
+                  DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+                  DOKPLOY_COMP_ID: ${{ secrets.DOKPLOY_COMP_ID }}
               run: |
-                  tailscale ping --until-direct=false -c 3 "${{ secrets.TS_HOST }}" > /dev/null
-                  curl -fsS --retry 3 --retry-delay 2 -X POST \
-                      -H "Content-Type: application/json" \
-                      -d '{}' \
-                      "${{ secrets.DOKPLOY_WEBHOOK_URL }}"
+                  tailscale ping --until-direct=false -c 3 "$TS_HOST" > /dev/null
+                  RESPONSE=$(curl -sS --retry 3 --retry-delay 2 -X POST \
+                      'https://$TS_HOST/api/compose.deploy' \
+                      -H 'accept: application/json' \
+                      -H 'Content-Type: application/json' \
+                      -H 'x-api-key: $DOKPLOY_API_KEY' \
+                      -d '{ "composeId": "$DOKPLOY_COMP_ID" }')
+                  HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+                  echo "HTTP status: $HTTP_CODE"
+                  echo "$RESPONSE" | sed '$d'
+                  test "$HTTP_CODE" -ge 200 -a "$HTTP_CODE" -lt 300

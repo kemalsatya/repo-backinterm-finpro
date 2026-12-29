@@ -35,12 +35,12 @@ services:
             - finpro-backend
 
     app:
-        build:
-            # context: .
-            image: ${APP_IMAGE:-ghcr.io/kemalsatya/repo-backinterm-finpro:}{IMAGE_TAG:-latest}
-            pull_policy: always
-            dockerfile: Dockerfile
-            target: production
+        image: ${APP_IMAGE:-ghcr.io/kemalsatya/repo-backinterm-finpro}:${IMAGE_TAG:-latest}
+        pull_policy: always
+        # build:
+        #     context: .
+        #     dockerfile: Dockerfile
+        #     target: production
         # container_name: backend-app
         restart: unless-stopped
         depends_on:
@@ -67,7 +67,7 @@ services:
             POSTGRES_PORT: 5432
             POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
             POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
-            POSTGRES_DB: ${POSTGRES_DB}
+            POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
             POSTGRES_SSL: ${POSTGRES_SSL:-false}
             JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
             JWT_ALG: ${JWT_ALG:-HS256}
