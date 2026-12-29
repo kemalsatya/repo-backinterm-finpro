@@ -10,9 +10,12 @@ CMD ["bun", "run", "db:seed"]
 
 FROM base AS production
 RUN bun install --frozen-lockfile --production
-COPY . .
+COPY --chown=bun:bun . .
 ENV NODE_ENV=production
 ENV PORT=8500
+
+USER bun
+
 EXPOSE 8500
 
 CMD ["bun", "run", "src/server.ts"]
