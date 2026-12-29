@@ -80,12 +80,31 @@ jobs:
                   images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
                   tags: |
                       type=sha
+                      type=raw,value=latest,enable={{is_default_branch}}
 
             - name: Build and push Docker image
               if: github.event_name == 'push'
               uses: docker/build-push-action@v6
               with:
                   context: .
+                  target: production
                   push: true
                   tags: ${{ steps.meta.outputs.tags }}
                   labels: ${{ steps.meta.outputs.labels }}
+
+            - name: Connect to Tailscale
+              if: github.event_name == 'push'
+              uses: tailscale/github-action@v4
+              with:
+                  oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+                  oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+                  tags: tag:ci
+
+            - name: Trigger Dokploy deployment
+              if: github.event_name == 'push'
+              run: |
+                  tailscale ping --until-direct=false -c 3 "${{ secrets.TS_HOST }}" > /dev/null
+                  curl -fsS --retry 3 --retry-delay 2 -X POST \
+                      -H "Content-Type: application/json" \
+                      -d '{}' \
+                      "${{ secrets.DOKPLOY_WEBHOOK_URL }}"

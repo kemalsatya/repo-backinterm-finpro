@@ -10,3 +10,5 @@ coverage
 pgdata
 tests
 *.md
+README.md
+DECISIONS.md
