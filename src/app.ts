@@ -1,11 +1,13 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
+import healthRouter from "./modules/health";
 import router from "./router";
 import { AppError } from "./utils/app-error";
 
 const app = new Hono();
 
 app.route("/api/", router);
+app.route("/health", healthRouter);
 
 app.onError((err, c) => {
     if (err instanceof AppError) {
