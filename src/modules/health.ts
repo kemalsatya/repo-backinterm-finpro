@@ -10,7 +10,7 @@ route.get("/", async (c: Context) => {
         if (dbCheck) {
             return c.json(
                 {
-                    ok: true
+                    ok: true,
                 },
                 200,
             );
