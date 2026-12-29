@@ -293,7 +293,7 @@ Daftar kode error:
 `.github/workflows/ci-cd.yml` menjalankan dua job:
 
 1. **`test`** — menyalakan service PostgreSQL, lalu `bun ci` dan `bun test`.
-2. **`build-and-push`** — setelah `test` lulus, menjalankan `biome ci` dan `tsc --noEmit`. Saat event-nya `push` ke `main`, image di-build dan di-push ke GHCR dengan tag `sha-<commit>`.
+2. **`build-and-push`** — setelah `test` lulus, menjalankan `biome ci` dan `tsc --noEmit`. Saat event-nya `push` ke `main`, image di-build dan di-push ke GHCR dengan tag `sha-<commit>`. Proses dilanjutkan dengan pull image dari ghcr menuju dokploy untuk dilakukan deployment.
 
 Pull request hanya menjalankan pemeriksaan; image tidak di-build maupun di-push.
 
