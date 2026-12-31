@@ -1,11 +1,13 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import healthRouter from "./modules/health";
+import { metricsMiddleware } from "./modules/metrics";
 import router from "./router";
 import { AppError } from "./utils/app-error";
 
 const app = new Hono();
 
+app.use("*", metricsMiddleware);
 app.route("/api/", router);
 app.route("/health", healthRouter);
 
