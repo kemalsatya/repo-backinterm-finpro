@@ -1,0 +1,17 @@
+flowchart TD
+        subgraph Repo["observability/ (in your Git repo)"]
+            P["prometheus/prometheus.yml"]
+            DS["grafana/provisioning/datasources/prometheus.yml"]
+            DP["grafana/provisioning/dashboards/dashboards.yml"]
+            DJ["grafana/provisioning/dashboards/finpro-overview.json"]
+        end
+    
+        P -- "mounted to /etc/prometheus/prometheus.yml" -->
+        Prom["Prometheus container"]
+        DS -- "auto-connects Grafana to Prometheus" --> Graf["Grafana
+        container"]
+        DP -- "tells Grafana where to load JSON dashboards" --> Graf
+        DJ -- "defines the 6 charts & PromQL queries" --> Graf
+    
+        Prom -- "scrapes http://app:8501/metrics" --> App["app container"]
+        Graf -- "queries http://prometheus:9090" --> Prom

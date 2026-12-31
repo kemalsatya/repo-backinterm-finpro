@@ -1,0 +1,12 @@
+flowchart LR
+        Users["Users / Clients"] --> Tailscale["Tailscale"]
+        Tailscale --> App["app (Bun + Hono :8500)"]
+        App --> DB["db (PostgreSQL :5432)"]
+    
+        subgraph Internal["finpro-backend (private network)"]
+            Prom["Prometheus (:9090)"] -- "1. scrapes GET /metrics every 15s" --> App
+            Grafana["Grafana (:3000)"] -- "2. queries via PromQL" --> Prom
+            Prom -. "optional: postgres_exporter" .-> DB
+        end
+    
+        Tailscale --> Grafana

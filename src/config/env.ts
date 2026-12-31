@@ -29,6 +29,9 @@ export const jwtAlgorithm: JwtAlgorithm = resolveJwtAlgorithm();
 
 export const ENV = {
     port: Number(process.env.PORT ?? 8500),
+    metrics: {
+        port: Number(process.env.METRICS_PORT || 8501),
+    },
     postgres,
     jwt_secret: process.env.JWT_SECRET || "SECRET",
     jwt_alg: jwtAlgorithm,
