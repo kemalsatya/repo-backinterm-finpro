@@ -1,8 +1,8 @@
 import app from "./app";
 import { ENV } from "./config/env";
 import { checkConnectionDB } from "./db";
-import metricsRouter from "./router/metrics";
 import { startOrderExpirySweeper } from "./modules/orders/orders.contract";
+import metricsRouter from "./router/metrics";
 
 if (await checkConnectionDB()) {
     console.log(`[LOG] Database is ready`);

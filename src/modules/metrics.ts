@@ -58,5 +58,3 @@ export const metricsMiddleware = createMiddleware(async (c, next) => {
     httpRequestsTotal.inc(labels);
     httpRequestDurationSeconds.observe(labels, durationSeconds);
 });
-
-
