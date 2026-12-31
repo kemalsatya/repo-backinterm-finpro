@@ -116,8 +116,8 @@ services:
             GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
             GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD is required}
             GF_USERS_ALLOW_SIGN_UP: "false"
-            GF_SERVER_ROOT_URL: ${GF_SERVER_ROOT_URL:? GF_SERVER_ROOT_URL is required} 
-            GF_SERVER_SERVE_FROM_SUB_PATH: ${GF_SERVER_SERVE_FROM_SUB_PATH:? GF_SERVER_SERVE_FROM_SUB_PATH is required} 
+            GF_SERVER_ROOT_URL: ${GF_SERVER_ROOT_URL:? GF_SERVER_ROOT_URL is required}
+            GF_SERVER_SERVE_FROM_SUB_PATH: ${GF_SERVER_SERVE_FROM_SUB_PATH:? GF_SERVER_SERVE_FROM_SUB_PATH is required}
         ports:
             # Bound to localhost (3001 avoids Dokploy UI on 3000) for private Tailscale Serve / SSH tunnel access
             - "${GRAFANA_PORT:-3001}:3000"
